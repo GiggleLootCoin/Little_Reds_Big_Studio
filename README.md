@@ -1,21 +1,23 @@
-# Little Red's Big Studio
+# Little Red's Big Studio (Android)
 
-**Buddy-first, Android-first, free-first creative studio for musicians and YouTubers.**
+Native Kotlin & Jetpack Compose rewrite of **Little Red's Big Studio — Free/Open Edition**.
 
-The Studio is designed around one simple experience: bring in your idea, music, voice or artwork and let **Buddy** decide how to move the project forward. Model names, provider setup and runner selection stay backstage.
+## Features Ported
+- **Home & Buddy Live Chat**: Animated crimson obsidian moon backdrop, Buddy presence banner with floating portrait, 6 quick-action task cards, **Buddy Voice Lab** (Red + 9 preset voices, languages, moods, local reference sample loader for cloning), on-device `SpeechRecognizer` voice input, `TextToSpeech` voice preview/playback, camera frame capture, file attachments, persistent chat history, Free Engine Deck, and guided Next Moves checklist.
+- **Create Studio**: Creative brief with live explicit duration detection, local lyrics editor & structured verse/chorus drafter, SAF source audio & reference voice pickers, Red Cover pipeline card, 6 free/open engine launchers (Seed-VC, Applio RVC/SVC, Z-Image Turbo, Wan 2.2 Fast Preview, Demucs, Qwen3 Chat), saved local artifacts with Share export, and full searchable Free Runner catalog.
+- **Mix Studio**: SAF audio upload & Android Photo Picker image upload (zero broad storage permissions), built-in `MediaPlayer` audio player with scrub bar, persisted **Red's QRange** sliders (`Q range`, `Harmonic warmth`, `Bus glue`, `True-peak ceiling`), and **Red'sLab Stem Studio** faders + Demucs launcher.
+- **Video Studio**: Local **Automated Storyboarding** generator (3–24 scenes) with Share export, Full Music Video status panel with Wan 2.2 & Z-Image launchers, and YouTube SEO workspace prompt trigger.
+- **Artists, Official Station & Auth**: Local-first Creator Profile editor, Official Station publishing manager with URL validation, dedicated **Public Station** preview screen (`/station/:handle`), and optional Supabase Auth (Sign Up, Sign In, Password Reset) configured via `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in AI Studio Secrets / `.env`.
 
-## Production
+## Optional Cloud Configuration
+The app runs out of the box in local-first mode with no API keys required. To enable optional cross-device Supabase Auth and public station fetching, copy `.env.example` to `.env` (or add secrets in AI Studio):
+```
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=your-publishable-anon-key
+```
 
-- **Live app:** https://little-reds-big-studio-f36b7ec4.gigglelootcoin.workers.dev
-- **Source:** this private GitHub repository
-- **Hosting:** Cloudflare Workers
-- **Cost target:** $0 / no paid hosting required
-- **AI policy:** no mandatory paid AI API and no mandatory provider account
-- **Storage:** browser-first project storage where supported, with account-backed project structures available through Supabase
-- **Device:** Android-friendly responsive web app
-
-## Buddy orchestration
-
-Buddy ranks available routes by capability and keeps free/open fallbacks ready. The Studio never claims that WebGPU, WebAssembly or a browser API is itself an AI model. Heavy generative work can be handed to public open/free runners when local execution is not genuinely available.
-
-Voice cloning uses a real reference-audio path and must produce playable generated audio before a clone is marked verified.
+## Build
+- Kotlin + Jetpack Compose + Material 3 (`Orbitron` and `Rajdhani` bundled fonts)
+- Gradle Kotlin DSL (`compileSdk = 36`, `targetSdk = 36`, `minSdk = 24`)
+- Adaptive navigation (`NavigationBar` on phones, `NavigationRail` on wide screens)
+- Local persistence via Jetpack DataStore + `kotlinx.serialization`

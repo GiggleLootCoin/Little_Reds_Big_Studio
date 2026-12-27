@@ -1,0 +1,6 @@
+{
+  "name": "Little Red's Big Studio",
+  "description": "Free-first creator studio with Buddy companion, voice lab, song creation, stem mixer, storyboarding, and Official Station.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

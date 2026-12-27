@@ -1,1 +1,0 @@
-Trigger deployment verification for the corrected Red-default migration guard.

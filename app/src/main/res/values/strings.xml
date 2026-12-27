@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Little Red\'s Big Studio</string>
+    <string name="edition_label">Little Red\'s Big Studio — Free/Open Edition</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_create">Create</string>
+    <string name="tab_mix">Mix</string>
+    <string name="tab_video">Video</string>
+    <string name="tab_artists">Artists</string>
+    <string name="buddy_online">Buddy online</string>
+    <string name="free_open_first">Free/open first</string>
+    <string name="hero_headline">Make something brilliant.</string>
+    <string name="hero_headline_accent">Buddy handles the rest.</string>
+    <string name="hero_body">Bring your idea, track, voice or image. Buddy chooses the best available route for the job, keeps the technical machinery backstage, and leaves every creative decision in your hands.</string>
+    <string name="buddy_status_ready">Ready</string>
+    <string name="buddy_status_listening">Listening</string>
+    <string name="buddy_status_thinking">Thinking</string>
+    <string name="buddy_status_working">Working</string>
+    <string name="buddy_status_success">Sorted</string>
+    <string name="buddy_status_error">Needs another go</string>
+    <string name="free_engine_deck_eyebrow">Free engine deck</string>
+    <string name="free_engine_deck_title">Real tools. Buddy handles the machinery.</string>
+    <string name="your_project_title">Your project</string>
+    <string name="your_project_body">Start anywhere. Buddy keeps the workflow moving while the engine deck gives you direct free fallbacks.</string>
+    <string name="next_move_title">Your next move</string>
+    <string name="next_move_subtitle">Pick a goal. The machinery stays backstage.</string>
+    <string name="support_note">Little Red\'s Big Studio prioritizes open/free execution. Core creation does not require a paid AI gateway or provider API key.</string>
+    <string name="cd_buddy_avatar">Buddy companion portrait</string>
+    <string name="cd_studio_logo">Little Red\'s Big Studio logo</string>
+    <string name="cd_hero_bg">Studio ambient backdrop</string>
+    <string name="cd_luxury_banner">Crimson studio accent banner</string>
+    <string name="cd_mute_buddy">Mute or unmute Buddy voice</string>
+    <string name="cd_attach_file">Attach audio, image, or text file</string>
+    <string name="cd_send_message">Send message to Buddy</string>
+    <string name="cd_open_external">Open free runner in browser</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_share_artifact">Share artifact</string>
+    <string name="cd_play_pause">Play or pause audio</string>
+</resources>
