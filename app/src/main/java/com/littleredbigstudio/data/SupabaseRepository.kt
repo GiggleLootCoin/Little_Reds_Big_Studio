@@ -1,13 +1,13 @@
 package com.littleredbigstudio.data
 
 import com.littleredbigstudio.BuildConfig
+import com.littleredbigstudio.model.BuddyMessage
 import com.littleredbigstudio.model.CreatorProfile
 import com.littleredbigstudio.model.StationItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -46,9 +46,60 @@ class SupabaseRepository {
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .build()
+    private val chatClient = client.newBuilder()
+        .readTimeout(60, TimeUnit.SECONDS)
+        .build()
 
     val isConfigured: Boolean
         get() = baseUrl.isNotBlank() && anonKey.isNotBlank()
+
+    suspend fun chatWithBuddy(messages: List<BuddyMessage>, accessToken: String): Result<String> =
+        withContext(Dispatchers.IO) {
+            if (!isConfigured) {
+                return@withContext Result.failure(
+                    IllegalStateException("Live AI is not configured in this build. Set the Supabase URL and publishable key."),
+                )
+            }
+            if (accessToken.isBlank()) {
+                return@withContext Result.failure(
+                    IllegalStateException("Sign in to your Studio account to use live AI chat."),
+                )
+            }
+            runCatching {
+                val payload = buildJsonObject {
+                    put(
+                        "messages",
+                        JsonArray(
+                            messages.takeLast(20).map { message ->
+                                buildJsonObject {
+                                    put("role", if (message.isUser) "user" else "model")
+                                    put("content", message.content)
+                                }
+                            },
+                        ),
+                    )
+                }.toString()
+                val req = Request.Builder()
+                    .url("$baseUrl/functions/v1/buddy-chat")
+                    .addHeader("apikey", anonKey)
+                    .addHeader("Authorization", "Bearer $accessToken")
+                    .post(payload.toRequestBody(jsonMedia))
+                    .build()
+                chatClient.newCall(req).execute().use { resp ->
+                    val body = resp.body?.string().orEmpty()
+                    val obj = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull()
+                    if (!resp.isSuccessful) {
+                        throw IllegalStateException(
+                            obj?.get("error")?.jsonPrimitive?.contentOrNull
+                                ?: "Live AI request failed (${resp.code}).",
+                        )
+                    }
+                    obj?.get("reply")?.jsonPrimitive?.contentOrNull
+                        ?.takeIf { it.isNotBlank() }
+                        ?: throw IllegalStateException("Live AI returned an empty reply.")
+                }
+            }
+        }
 
     suspend fun signIn(email: String, password: String): Result<AuthResult> = withContext(Dispatchers.IO) {
         if (!isConfigured) {

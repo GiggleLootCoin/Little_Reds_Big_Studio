@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.littleredbigstudio.model.CreatorProfile
 import com.littleredbigstudio.model.StudioPersistedState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -41,6 +42,17 @@ class StudioRepository(private val context: Context) {
             } else {
                 runCatching { json.decodeFromString<StudioPersistedState>(raw) }
                     .getOrDefault(StudioPersistedState())
+                    .let { state ->
+                        if (state.profile.websiteUrl.isBlank()) {
+                            state.copy(
+                                profile = state.profile.copy(
+                                    websiteUrl = CreatorProfile.DEFAULT_WEBSITE_URL,
+                                ),
+                            )
+                        } else {
+                            state
+                        }
+                    }
             }
         }
 

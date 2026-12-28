@@ -183,25 +183,48 @@ class StudioViewModel(application: Application) : AndroidViewModel(application),
         updateStudio { it.copy(chatMessages = (it.chatMessages + userMsg).takeLast(60)) }
 
         viewModelScope.launch {
-            delay(320)
-            val reply = BuddyCatalog.composeLocalReply(clean, attachments.size, _uiState.value.studio)
-            val assistantMsg = BuddyMessage(
-                id = UUID.randomUUID().toString(),
-                isUser = false,
-                content = reply,
-                createdAt = System.currentTimeMillis(),
-            )
-            updateStudio { it.copy(chatMessages = (it.chatMessages + assistantMsg).takeLast(60)) }
-            _uiState.update {
-                it.copy(
-                    chatBusy = false,
-                    buddyStatus = BuddyStatus.SUCCESS,
-                    buddyMessage = BuddyCatalog.lineFor(BuddyStatus.SUCCESS, 0),
-                    chatStatus = if (it.muted) "Buddy responded." else "Buddy responded with voice.",
+            val chatState = _uiState.value.studio
+            val useLiveAi = supabase.isConfigured && !chatState.accessToken.isNullOrBlank()
+            val result = if (useLiveAi) {
+                supabase.chatWithBuddy(
+                    messages = chatState.chatMessages.takeLast(20),
+                    accessToken = chatState.accessToken.orEmpty(),
                 )
+            } else {
+                delay(320)
+                Result.success(BuddyCatalog.composeLocalReply(clean, attachments.size, chatState))
             }
-            if (!_uiState.value.muted) {
-                speakText(reply.take(400))
+
+            result.onSuccess { reply ->
+                val assistantMsg = BuddyMessage(
+                    id = UUID.randomUUID().toString(),
+                    isUser = false,
+                    content = reply,
+                    createdAt = System.currentTimeMillis(),
+                )
+                updateStudio { it.copy(chatMessages = (it.chatMessages + assistantMsg).takeLast(60)) }
+                _uiState.update {
+                    it.copy(
+                        chatBusy = false,
+                        buddyStatus = BuddyStatus.SUCCESS,
+                        buddyMessage = BuddyCatalog.lineFor(BuddyStatus.SUCCESS, 0),
+                        chatStatus = when {
+                            useLiveAi -> if (it.muted) "Gemini replied." else "Gemini replied with voice."
+                            !supabase.isConfigured -> "Offline reply — live AI isn't configured in this build."
+                            else -> "Offline reply — sign in to use live AI."
+                        },
+                    )
+                }
+                if (!_uiState.value.muted) speakText(reply.take(400))
+            }.onFailure { error ->
+                _uiState.update {
+                    it.copy(
+                        chatBusy = false,
+                        buddyStatus = BuddyStatus.ERROR,
+                        buddyMessage = BuddyCatalog.lineFor(BuddyStatus.ERROR, 0),
+                        chatStatus = error.message ?: "Live AI request failed. Check your connection and try again.",
+                    )
+                }
             }
         }
     }
