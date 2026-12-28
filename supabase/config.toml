@@ -1,0 +1,2 @@
+[functions.buddy-chat]
+verify_jwt = true

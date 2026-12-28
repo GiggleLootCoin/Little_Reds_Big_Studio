@@ -103,9 +103,13 @@ data class CreatorProfile(
     val handle: String = "littlered",
     val stationName: String = "Little Red's Official Station",
     val bio: String = "Independent music, vocals, artwork, and visual worlds crafted in Little Red's Big Studio.",
-    val websiteUrl: String = "",
+    val websiteUrl: String = DEFAULT_WEBSITE_URL,
     val isPublic: Boolean = true,
-)
+) {
+    companion object {
+        const val DEFAULT_WEBSITE_URL = "https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3"
+    }
+}
 
 @Serializable
 data class StationItem(

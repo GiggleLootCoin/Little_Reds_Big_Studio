@@ -16,6 +16,17 @@ SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_PUBLISHABLE_KEY=your-publishable-anon-key
 ```
 
+## Live Buddy Chat
+Live Gemini replies use a Supabase Edge Function so the Gemini API key is never packaged in the Android app. Set `GEMINI_API_KEY` in your Supabase project's Edge Function secrets, then deploy `supabase/functions/buddy-chat` with the Supabase CLI:
+
+```sh
+supabase login
+supabase link --project-ref your-project-ref
+supabase functions deploy buddy-chat
+```
+
+The app must be built with the Supabase URL and publishable key above, and the user must sign in to the Studio account before live chat is enabled. GitHub Actions secrets are not automatically available to the installed app or Supabase functions. Do not place the Gemini key in `.env`, Android build configuration, or source files. Without a deployed function or signed-in account, Buddy clearly labels replies as offline; server/API failures appear in the chat status instead of being presented as AI responses. Gemini free-tier limits depend on Google's current quota and can be exhausted.
+
 ## Build
 - Kotlin + Jetpack Compose + Material 3 (`Orbitron` and `Rajdhani` bundled fonts)
 - Gradle Kotlin DSL (`compileSdk = 36`, `targetSdk = 36`, `minSdk = 24`)
