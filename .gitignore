@@ -40,3 +40,6 @@ twa/twa-init-*
 *.njsproj
 *.sln
 *.sw?
+
+# Root Gradle cache (generated; never commit)
+.gradle/
